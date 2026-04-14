@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Universidad Nedark</title>
+    <style>
+        body { margin: 0; font-family: Arial, Helvetica, sans-serif; display: flex; }
+        
+        .izquierda { background: #6f4d3a; color: white; width: 40%; padding: 40px; text-align: center; }
+        .izquierda h1 { letter-spacing: 2px; }
+        .izquierda img { width: 100%; margin-top: 30px; }
+        
+        .derecha { background: #a8835c; width: 60%; padding: 40px; }
+        
+        .carreras { display: flex; gap: 30px; margin-bottom: 40px; }
+        .carrera { text-align: center; }
+        .carrera img { width: 120px; height: 120px; object-fit: cover; transition: 0.3s; }
+        .carrera img:hover { transform: translateY(-10px) scale(1.05); }
+        
+        form { margin-top: 20px; }
+        label { font-weight: bold; display: block; margin-top: 15px; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: none; }
+        button { margin-top: 20px; padding: 12px; width: 100%; background: #6f4d3a; color: white; border: none; font-size: 16px; cursor: pointer; }
+        button:hover { background: #5a3e2f; }
+        .mensaje { margin-top: 20px; font-weight: bold; color: #f0f0f0; }
+    </style>
+</head>
+<body>
+
+<div class="izquierda">
+    <h1>UNIVERSIDAD NEDARK</h1>
+    <h3>FORMANDO LÍDERES</h3>
+    <p>Aprender hoy para liderar mañana.</p>
+    <img src="estudiantes.jpg">
+</div>
+
+<div class="derecha">
+    <div class="carreras">
+        <div class="carrera"><img src="diseñografico.jpg"><p>Licenciatura en Diseño Gráfico</p></div>
+        <div class="carrera"><img src="psicologia.jpg"><p>Licenciatura en Psicología</p></div>
+        <div class="carrera"><img src="educacion.webp"><p>Licenciatura en Educación</p></div>
+        <div class="carrera"><img src="odontologia.png"><p>Licenciatura en Odontología</p></div>
+    </div>
+
+    <form id="miFormulario">
+        <label for="licenciatura"> Licenciatura </label>
+        <select id="licenciatura" name="licenciatura" required>
+            <option value="">Selecciona una opción</option>
+            <option value="Diseño Gráfico">Diseño Gráfico</option>
+            <option value="Psicología">Psicología</option>
+            <option value="Educación">Educación</option>
+            <option value="Odontología">Odontología</option>
+        </select>
+
+        <label for="apellidos"> Apellidos </label>
+        <input type="text" id="apellidos" name="apellidos" required>
+
+        <label for="nombres"> Nombres </label>
+        <input type="text" id="nombres" name="nombres" required>
+
+        <label for="telefono"> Teléfono </label>
+        <input type="tel" id="telefono" name="telefono" required>
+
+        <label for="correo"> Correo Electrónico </label>
+        <input type="email" id="correo" name="correo" required>
+
+        <label for="edad"> Edad </label>
+        <input type="number" id="edad" name="edad" required>
+
+        <button type="submit" id="btnEnviar"> Enviar </button>
+    </form>
+
+    <p class="mensaje" id="mensaje"></p>
+</div>
+
+<script>
+    // Reemplaza esto con tu URL de Google Apps Script
+    const url = "https://script.google.com/macros/s/AKfycbyrSrcqUiVQvacEMctPeaY8lcL4qWxmxMW73gljgqflZ379p471KskMeAk0tvNm_BYqLQ/exec";
+
+    document.getElementById("miFormulario").addEventListener("submit", function(e) {
+        e.preventDefault();
+        
+        const mensajeLabel = document.getElementById("mensaje");
+        mensajeLabel.innerHTML = "Enviando datos...";
+        mensajeLabel.style.color = "white";
+
+        // Generamos la FECHA y HORA actual automáticamente
+        const ahora = new Date();
+        const timestamp = ahora.toLocaleDateString() + " " + ahora.toLocaleTimeString();
+
+        const datos = {
+            fechayhora: timestamp,
+            licenciatura: document.getElementById("licenciatura").value,
+            apellidos: document.getElementById("apellidos").value,
+            nombres: document.getElementById("nombres").value,
+            telefono: document.getElementById("telefono").value,
+            correo: document.getElementById("correo").value,
+            edad: document.getElementById("edad").value
+        };
+
+        fetch(url, {
+            method: "POST",
+            mode: "no-cors", 
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(datos)
+        })
+        .then(() => {
+            mensajeLabel.innerHTML = "✅ ¡Datos guardados con éxito!";
+            mensajeLabel.style.color = "#00ff00";
+            document.getElementById("miFormulario").reset();
+        })
+        .catch(error => {
+            mensajeLabel.innerHTML = "❌ Error al enviar los datos";
+            mensajeLabel.style.color = "#ff0000";
+            console.error(error);
+        });
+    });
+</script>
+
+</body>
+</html>
